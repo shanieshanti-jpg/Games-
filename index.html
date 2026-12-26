@@ -1,0 +1,51 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Felix Games: free puzzle games for Android</title>
+<meta name="description" content="Download Block Quest, Button Burst and other puzzle games for Android.">
+<link rel="icon" href="blockquest-icon.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:#1a0d4a;color:#fff6e6;font:18px/1.55 Fredoka,system-ui,sans-serif;overflow-x:hidden}
+header,main,footer{max-width:1040px;margin:auto;padding:0 20px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:16px 0;font-weight:700;font-size:22px}nav a{color:#ffc857;font-size:16px;text-decoration:none}
+.hero{display:grid;gap:24px;align-items:center;text-align:center;padding:20px 0 60px}
+h1{font-size:clamp(44px,11vw,84px);line-height:1;margin:0 0 14px;color:#ffc857;text-shadow:0 3px 0 #d9782a,0 6px 0 #8a3f1c,0 18px 30px #0008}
+h2{font-size:38px;line-height:1.1;margin:0}h3{margin:36px 0 8px}
+.btn{display:inline-block;margin:6px;padding:13px 28px;border-radius:14px;background:#ffc857;color:#3a2606;font-weight:700;text-decoration:none;box-shadow:0 5px 0 #b9831f}
+.btn.alt{background:#4be0b0;box-shadow:0 5px 0 #1f8a70}.btn.off{background:#5a4d8a;color:#d8d0f5;box-shadow:0 5px 0 #352a63}
+.btn:active{transform:translateY(3px);box-shadow:none}a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.stage{position:relative;height:470px;perspective:1000px}.world{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .2s ease-out}
+.phone{width:200px;aspect-ratio:9/17;border-radius:32px;padding:8px;background:linear-gradient(135deg,#8d7fd0,#171034 40%,#5b4aa0);box-shadow:14px 18px 0 #0d0628,0 40px 60px #000a}
+.phone img{display:block;width:100%;height:100%;object-fit:cover;border-radius:25px}
+.stage .phone{position:absolute;top:40px;left:50%}.p0{transform:translateX(-88%) rotateY(18deg) rotateZ(-5deg) translateZ(50px)}.p1{transform:translateX(-10%) rotateY(-22deg) rotateZ(6deg) translateZ(-40px)}
+.cube{position:absolute;width:54px;height:54px;transform-style:preserve-3d;animation:spin 12s linear infinite}
+.cube i{position:absolute;inset:0;border-radius:10px;border:3px solid #fff5;background:var(--c)}
+.cube i:nth-child(1){transform:translateZ(27px)}.cube i:nth-child(2){transform:rotateY(180deg) translateZ(27px)}.cube i:nth-child(3){transform:rotateY(90deg) translateZ(27px);filter:brightness(.7)}.cube i:nth-child(4){transform:rotateY(-90deg) translateZ(27px);filter:brightness(.7)}.cube i:nth-child(5){transform:rotateX(90deg) translateZ(27px);filter:brightness(1.25)}.cube i:nth-child(6){transform:rotateX(-90deg) translateZ(27px);filter:brightness(.55)}
+@keyframes spin{from{transform:rotateX(-20deg) rotateY(0)}to{transform:rotateX(-20deg) rotateY(360deg)}}
+.game{display:grid;gap:30px;align-items:center;justify-items:center;text-align:center;padding:56px 0;border-top:2px solid #ffffff1f}
+.game .phone{transform:perspective(900px) rotateY(16deg);transition:transform .5s}.game .phone:hover{transform:none}
+.title{display:flex;gap:14px;align-items:center;justify-content:center}.title img{width:68px;height:68px;border-radius:18px;box-shadow:0 6px 0 #0006}
+.game ul{list-style:"★  ";display:inline-block;text-align:left;padding-left:20px}.game li::marker{color:var(--a)}
+.banner{width:100%;border-radius:22px;margin-bottom:18px;box-shadow:0 10px 0 #0d0628}
+ol{background:#ffeccb;color:#4a2606;border:8px solid #c9823f;border-radius:24px;padding:20px 20px 20px 46px}
+footer{padding-top:20px;padding-bottom:40px;text-align:center}footer a{color:#ffc857}
+@media(min-width:780px){.hero{grid-template-columns:1fr 1fr;text-align:left}.game{grid-template-columns:300px 1fr;text-align:left}.game:nth-child(even) .phone{order:2;transform:perspective(900px) rotateY(-16deg)}.game:nth-child(even){grid-template-columns:1fr 300px}.title{justify-content:flex-start}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><nav><span class="sitename"></span><a href="#install">How to install</a></nav>
+<div class="hero"><div><h1>Pick a puzzle. Play it today.</h1><p>Bright, friendly puzzle games for your Android phone.</p><a class="btn" href="#games">See the games</a></div>
+<div class="stage" aria-hidden="true"><div class="world" id="world"></div></div></div></header>
+<main><div id="games"></div>
+<section id="install"><h3>How to install a downloaded game</h3><ol><li>Tap <b>Download APK</b> and wait for the file to finish.</li><li>Open the file. If your phone asks, allow your browser to install it, then turn that permission off again afterwards.</li><li>Tap <b>Install</b>, then open the game.</li></ol></section></main>
+<footer><p>Questions or problems? Email <a id="mail"></a></p><p><a href="privacy.html">Website privacy</a></p></footer>
+<script src="apps.js"></script>
+<script>
+const $=s=>document.querySelector(s),world=$('#world');
+document.querySelectorAll('.sitename').forEach(e=>e.textContent=SITE.name);$('#mail').textContent=SITE.email;$('#mail').href='mailto:'+SITE.email;
+world.innerHTML=APPS.slice(0,2).map((a,i)=>`<div class="phone p${i}"><img src="${a.screen}" alt=""></div>`).join('')+[['#ff3d6e',2,8,60],['#2e9bff',84,4,-30],['#38d13f',80,80,90],['#ffb300',4,78,20]].map(([c,x,y,z],i)=>`<div style="position:absolute;left:${x}%;top:${y}%;transform:translateZ(${z}px);transform-style:preserve-3d"><div class="cube" style="--c:${c};animation-delay:-${i*3}s">${'<i></i>'.repeat(6)}</div></div>`).join('');
+const link=(u,label,cls)=>u?`<a class="btn ${cls}" href="${u}">${label}</a>`:'';
+$('#games').innerHTML=APPS.map(a=>`<section class="game" style="--a:${a.color}"><div class="phone"><img src="${a.screen}" alt="${a.name} home screen" loading="lazy"></div><div>${a.banner?`<img class="banner" src="${a.banner}" alt="" loading="lazy">`:''}<div class="title"><img src="${a.icon}" alt=""><h2>${a.name}</h2></div><p>${a.line}</p><ul>${a.features.map(f=>`<li>${f}</li>`).join('')}</ul><div>${link(a.apk,'Download APK','')}${link(a.play,'Get it on Google Play','alt')}${a.apk||a.play?'':'<span class="btn off">Download coming soon</span>'}</div></div></section>`).join('');
+const tilt=e=>{world.style.setProperty('--ry',(e.clientX/innerWidth-.5)*30+'deg');world.style.setProperty('--rx',(.5-e.clientY/innerHeight)*14+'deg')};
+addEventListener('pointermove',tilt);addEventListener('pointerdown',tilt);
+addEventListener('scroll',()=>world.style.setProperty('--ry',Math.sin(scrollY/160)*16+'deg'),{passive:true});
+</script></body></html>
