@@ -1,16 +1,13 @@
-# My games website
+# Games website
 
-## Put it online
-1. On github.com create a new public repository, for example `games`.
-2. Add file > Upload files. Upload every file from the unzipped folder. Commit.
-3. Settings > Pages > Deploy from a branch > `main`, `/ (root)` > Save.
-4. After a few minutes: `https://YOUR-USERNAME.github.io/games/`
+## 1. Upload the website
+Delete the old website files or upload these over them: Add file > Upload files > Commit.
+Settings > Pages > Deploy from a branch > main, / (root).
 
-## Add your download links
-Open `apps.js` on GitHub, tap the pencil, paste links between the quotes after `apk:` or `play:`, then Commit.
+## 2. Upload the games (they are too big for normal upload)
+In the same repository: Releases > Create a new release. Tag: v1.
+Attach: app4277835-joug74.apk (Button Burst) and app4276541-u6f9bd.apk (BallBloom). Publish release.
+Do not rename them. The Download buttons find them by name.
 
-To host an APK on GitHub: open the repository > Releases > Create a new release > attach the APK > Publish. Copy the APK's link address.
-(Google Play needs the AAB file; phones install the APK.)
-
-## Add a new game
-Upload its icon and screenshot, then copy one block in `apps.js` and change the names.
+## Adding or updating games
+Edit apps.js. Every new release must include ALL current APK files, because the buttons use the latest release.
